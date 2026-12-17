@@ -46,9 +46,26 @@ def sentry_init(dsn):
         # of transactions for performance monitoring.
         # We recommend adjusting this value in production.
         traces_sample_rate=traces_sample_rate,
-        # Associate users (ID+email+username+IP) to errors.
-        # https://docs.sentry.io/platforms/python/django/
-        send_default_pii=True,
+        data_collection={
+            "cookies": {
+                "mode": "off",
+            },
+            "database_query_data": False,
+            "http_headers": {
+                "request": {
+                    "mode": "allowlist",
+                    "terms": [
+                        "accept",
+                        "accept-encoding",
+                        "accept-language",
+                        "host",
+                        "user-agent",
+                    ],
+                }
+            },
+            "stack_frame_variables": False,
+            "user_info": False,
+        },
         # Filter out sensitive email and username.
         # Unfortunately ip_address cannot be filtered out.
         # https://docs.sentry.io/error-reporting/configuration/filtering/?platform=python
