@@ -3,7 +3,7 @@ import os
 
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
-from sentry_sdk.integrations.logging import LoggingIntegration, ignore_logger
+from sentry_sdk.integrations.logging import LoggingIntegration, ignore_logger_for_events
 
 
 def strip_sentry_sensitive_data(event, _hint):
@@ -58,4 +58,4 @@ def sentry_init(dsn):
         # only ever works here (without access to `request.user`)
         # and is silently ignored when used in `context_processors.py` to get access to `request.user`.
     )
-    ignore_logger("django.security.DisallowedHost")
+    ignore_logger_for_events("django.security.DisallowedHost")
